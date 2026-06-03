@@ -1,0 +1,236 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background:linear-gradient(
+            135deg,
+            #f8fafc,
+            #e0f2fe
+        );
+    }
+
+    .task-card{
+
+        background:white;
+
+        border-radius:25px;
+
+        padding:30px;
+
+        margin-top:30px;
+
+        box-shadow:0 15px 35px rgba(0,0,0,0.08);
+    }
+
+    .page-title{
+
+        text-align:center;
+
+        font-size:38px;
+
+        font-weight:700;
+
+        color:#0f172a;
+
+        margin-bottom:10px;
+    }
+
+    .page-subtitle{
+
+        text-align:center;
+
+        color:#64748b;
+
+        margin-bottom:30px;
+    }
+
+    .icon{
+
+        text-align:center;
+
+        font-size:65px;
+
+        margin-bottom:10px;
+    }
+
+    .table{
+
+        border-radius:15px;
+
+        overflow:hidden;
+    }
+
+    .table thead{
+
+        background:linear-gradient(
+            135deg,
+            #0ea5e9,
+            #2563eb
+        );
+
+        color:white;
+    }
+
+    .table th{
+
+        text-align:center;
+
+        padding:16px;
+
+        border:none;
+
+        font-size:15px;
+    }
+
+    .table td{
+
+        text-align:center;
+
+        vertical-align:middle;
+
+        padding:15px;
+    }
+
+    .table tbody tr{
+
+        transition:0.3s;
+    }
+
+    .table tbody tr:hover{
+
+        background:#f0f9ff;
+
+        transform:scale(1.01);
+    }
+
+    .task-id{
+
+        background:#dbeafe;
+
+        color:#1d4ed8;
+
+        padding:6px 12px;
+
+        border-radius:20px;
+
+        font-weight:bold;
+    }
+
+    .task-name{
+
+        font-weight:600;
+
+        color:#0f172a;
+    }
+
+    .task-desc{
+
+        color:#475569;
+
+        font-size:14px;
+    }
+
+    .marks-badge{
+
+        background:#dcfce7;
+
+        color:#15803d;
+
+        padding:7px 14px;
+
+        border-radius:20px;
+
+        font-weight:bold;
+    }
+
+</style>
+
+<div class="container">
+
+    <div class="task-card">
+
+        <div class="icon">
+            📝
+        </div>
+
+        <h2 class="page-title">
+            Task List
+        </h2>
+
+        <p class="page-subtitle">
+            Student Assignment & Evaluation Dashboard
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>🆔 ID</th>
+                        <th>📚 Task Name</th>
+                        <th>📄 Description</th>
+                        <th>🏆 Maximum Marks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for task in tasks %}
+
+                    <tr>
+
+                        <td>
+
+                            <span class="task-id">
+                                {{ task.task_id }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="task-name">
+                                {{ task.task_name }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="task-desc">
+                                {{ task.task_description }}
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            <span class="marks-badge">
+                                {{ task.maximum_marks }} Marks
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

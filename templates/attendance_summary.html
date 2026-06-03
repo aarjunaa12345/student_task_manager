@@ -1,0 +1,284 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background:linear-gradient(
+            135deg,
+            #f8fafc,
+            #dbeafe
+        );
+    }
+
+    .summary-card{
+
+        background:white;
+
+        border-radius:25px;
+
+        padding:30px;
+
+        box-shadow:0 15px 35px rgba(0,0,0,0.08);
+
+        margin-top:30px;
+    }
+
+    .page-title{
+
+        text-align:center;
+
+        font-size:38px;
+
+        font-weight:700;
+
+        color:#2563eb;
+
+        margin-bottom:10px;
+    }
+
+    .page-subtitle{
+
+        text-align:center;
+
+        color:#6b7280;
+
+        margin-bottom:30px;
+    }
+
+    .icon{
+
+        text-align:center;
+
+        font-size:65px;
+
+        margin-bottom:10px;
+    }
+
+    .table{
+
+        border-radius:15px;
+
+        overflow:hidden;
+    }
+
+    .table thead{
+
+        background:linear-gradient(
+            135deg,
+            #2563eb,
+            #1e3a8a
+        );
+
+        color:white;
+    }
+
+    .table th{
+
+        text-align:center;
+
+        border:none;
+
+        padding:16px;
+
+        font-size:15px;
+    }
+
+    .table td{
+
+        text-align:center;
+
+        vertical-align:middle;
+
+        padding:14px;
+    }
+
+    .table tbody tr{
+
+        transition:0.3s;
+    }
+
+    .table tbody tr:hover{
+
+        background:#eff6ff;
+
+        transform:scale(1.01);
+    }
+
+    .present-badge{
+
+        background:#dcfce7;
+
+        color:#15803d;
+
+        padding:7px 14px;
+
+        border-radius:20px;
+
+        font-weight:bold;
+    }
+
+    .absent-badge{
+
+        background:#fee2e2;
+
+        color:#dc2626;
+
+        padding:7px 14px;
+
+        border-radius:20px;
+
+        font-weight:bold;
+    }
+
+    .leave-badge{
+
+        background:#fef3c7;
+
+        color:#b45309;
+
+        padding:7px 14px;
+
+        border-radius:20px;
+
+        font-weight:bold;
+    }
+
+    .total-badge{
+
+        background:#dbeafe;
+
+        color:#1d4ed8;
+
+        padding:7px 14px;
+
+        border-radius:20px;
+
+        font-weight:bold;
+    }
+
+</style>
+
+<div class="container">
+
+    <div class="summary-card">
+
+        <div class="icon">
+            📈
+        </div>
+
+        <h2 class="page-title">
+            Attendance Summary Report
+        </h2>
+
+        <p class="page-subtitle">
+            Daily Attendance Statistics Dashboard
+        </p>
+
+        <div class="table-responsive">
+
+            <table
+                id="attendance_summary_table"
+                class="table align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>📅 Date</th>
+                        <th>👥 Total Records</th>
+                        <th>✅ Present</th>
+                        <th>❌ Absent</th>
+                        <th>📝 Leave</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for record in attendance_summary_records %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ record.attendance_date }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="total-badge">
+                                {{ record.total_records }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="present-badge">
+                                {{ record.total_present }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="absent-badge">
+                                {{ record.total_absent }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="leave-badge">
+                                {{ record.total_leave }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+    $(document).ready(function(){
+
+        $('#attendance_summary_table').DataTable({
+
+            pageLength: 5,
+
+            responsive: true,
+
+            language:{
+
+                search:"🔍 Search Date : ",
+
+                lengthMenu:"Show _MENU_ Records",
+
+                info:"Showing _START_ to _END_ of _TOTAL_ Records",
+
+                paginate:{
+                    previous:"⬅",
+                    next:"➡"
+                }
+
+            }
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}

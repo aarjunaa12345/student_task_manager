@@ -1,0 +1,203 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+<style>
+
+    body{
+        background:linear-gradient(
+            135deg,
+            #eef2ff,
+            #dbeafe
+        );
+    }
+
+    .task-container{
+
+        max-width:700px;
+
+        margin:auto;
+
+        margin-top:40px;
+
+        background:rgba(255,255,255,0.95);
+
+        border-radius:25px;
+
+        padding:35px;
+
+        box-shadow:0 15px 35px rgba(0,0,0,0.1);
+    }
+
+    .page-icon{
+
+        text-align:center;
+
+        font-size:65px;
+
+        margin-bottom:10px;
+    }
+
+    .page-title{
+
+        text-align:center;
+
+        font-size:36px;
+
+        font-weight:700;
+
+        color:#2563eb;
+
+        margin-bottom:10px;
+    }
+
+    .page-subtitle{
+
+        text-align:center;
+
+        color:#6b7280;
+
+        margin-bottom:30px;
+    }
+
+    .form-label{
+
+        font-weight:600;
+
+        color:#374151;
+
+        margin-bottom:8px;
+    }
+
+    .form-control{
+
+        border-radius:12px;
+
+        padding:12px;
+
+        border:1px solid #d1d5db;
+
+        transition:0.3s;
+    }
+
+    .form-control:focus{
+
+        border-color:#2563eb;
+
+        box-shadow:0 0 12px rgba(37,99,235,0.25);
+    }
+
+    textarea{
+
+        resize:none;
+    }
+
+    .btn-save{
+
+        width:100%;
+
+        padding:12px;
+
+        font-size:18px;
+
+        font-weight:bold;
+
+        border:none;
+
+        border-radius:12px;
+
+        background:linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+    }
+
+    .btn-save:hover{
+
+        transform:translateY(-2px);
+
+        transition:0.3s;
+    }
+
+</style>
+
+<div class="container">
+
+    <div class="task-container">
+
+        <div class="page-icon">
+            📝
+        </div>
+
+        <h2 class="page-title">
+            Add New Task
+        </h2>
+
+        <p class="page-subtitle">
+            Create Assignments & Evaluation Tasks
+        </p>
+
+        <form method="POST">
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    📚 Task Name
+                </label>
+
+                <input
+                    type="text"
+                    name="task_name"
+                    class="form-control"
+                    placeholder="Enter Task Name"
+                    required
+                >
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    📄 Task Description
+                </label>
+
+                <textarea
+                    name="task_description"
+                    rows="4"
+                    class="form-control"
+                    placeholder="Enter Task Description"
+                ></textarea>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="form-label">
+                    🏆 Maximum Marks
+                </label>
+
+                <input
+                    type="number"
+                    name="maximum_marks"
+                    class="form-control"
+                    placeholder="Enter Maximum Marks"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-primary btn-save"
+            >
+                💾 Save Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
